@@ -50,17 +50,17 @@
                 </tr>
                 <tr class="date-block">
                     <td class="label disborder">Patient Name :</td>
-                    <td colspan="2" class="disborder1"><input type="text" id="patientName" name="patientName" /></td>
+                    <td colspan="2" class="disborder1"><input type="text" id="patientName" name="patientName" placeholder="Enter patient name" /></td>
                 </tr>
                 <tr class="date-block date-block-bottom">
                     <td class="label disborder">IP. No :</td>
-                    <td><input type="text" id="ipNo" name="ipNo" maxlength="4" /></td>
+                    <td><input type="text" id="ipNo" name="ipNo" maxlength="4" placeholder="4833"/></td>
                     <td class="disborder1"></td>
                 </tr>
 
                 <tr class="date-block section-separator">
-                    <td class="label disborder disborder2">Bill <b>A</b>mount :</td>
-                    <td class="disborder2"><input type="number" id="billAmount" name="billAmount" min="0" />
+                    <td class="label disborder disborder2">Bill Amount :</td>
+                    <td class="disborder2"><input type="number" id="billAmount" name="billAmount" min="0" placeholder="0,00,000"/>
                     </td>
                     <td class="disborder1 disborder2"></td>
                 </tr>
@@ -68,13 +68,13 @@
                     <td class="label disborder">Approved Amount :</td>
                     <td>
                         <div class="approved-amount-inline">
-                            <input type="number" id="approvedAmount" name="approvedAmount" min="0" class="approved-amount-main-input" />
+                            <input type="number" id="approvedAmount" name="approvedAmount" min="0" class="approved-amount-main-input" placeholder="0,00,000"/>
                             <div class="approved-topup-group">
                                 <label class="approved-use-toggle-label">
                                     <input type="checkbox" id="useApprovedAmountExtra" name="useApprovedAmountExtra" class="approved-use-toggle" />
                                     <span>Top-Up:</span>
                                 </label>
-                                <input type="number" id="approvedAmountExtra" name="approvedAmountExtra" min="0" class="approved-amount-extra-input" />
+                                <input type="number" id="approvedAmountExtra" name="approvedAmountExtra" min="0" class="approved-amount-extra-input" placeholder="0,00,000" />
                             </div>
                         </div>
                     </td>
@@ -82,7 +82,7 @@
                 <tr class="date-block">
                     <td class="label disborder">Insurance TPA Name :</td>
                     <td colspan="2" class="disborder1">
-                        <input list="tpaList" id="tpaName" name="tpaName" />
+                        <input list="tpaList" id="tpaName" name="tpaName" placeholder="Medi Assist Insurance Pvt. Ltd."/>
                         <datalist id="tpaList">
                             <option value="Care Health Insurance Ltd."></option>
                             <option value="Health Assist Insurance TPA Pvt Ltd."></option>
@@ -197,6 +197,7 @@
                 <input type="file" id="pdfFile" accept="application/pdf" />
                 <button type="button" id="mergeBtn">Merge</button>
                 <button type="reset">Clear</button>
+                <button type="button" id="printBtn">Print</button>
                 <button type="button" id="downloadFormBtn">Download Form</button>
             </div>
         </form>
@@ -208,7 +209,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
     <!-- PDF.js for reading statement PDFs -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-        <script src="clearance.js"></script>
+    <script src="clearance.js"></script>
 </body>
 
 
