@@ -16,6 +16,7 @@ const copaymentAmountInput = document.getElementById("copaymentAmount");
 const differenceAmountInput = document.getElementById("differenceAmount");
 const nmeAmountInput = document.getElementById("nmeAmount");
 const mergeBtn = document.getElementById("mergeBtn");
+const printBtn = document.getElementById("printBtn");
 const downloadFormBtn = document.getElementById("downloadFormBtn");
 const pdfFileInput = document.getElementById("pdfFile");
 // New: separate input/button for reading statement PDFs
@@ -724,6 +725,9 @@ async function mergePdfWithForm() {
 }
 
 mergeBtn.addEventListener("click", mergePdfWithForm);
+if (printBtn) {
+  printBtn.addEventListener("click", () => window.print());
+}
 if (downloadFormBtn) {
   downloadFormBtn.addEventListener("click", downloadFormOnly);
 }
