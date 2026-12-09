@@ -20,37 +20,43 @@
             </div>
         </header>
 
-        <!-- <section class="layout">
-            
-        </section> -->
-
         <form id="clearance-form" class="clearance-form">
             <table class="clearance-table">
                 <tr class="date-block date-block-top">
                     <td class="label disborder disborder2">Date :</td>
-                    <td class="disborder2"><input type="text" id="date" name="date" maxlength="16" placeholder="Today's Date" /></td>
+                    <td class="disborder2"><input type="text" id="date" name="date" maxlength="16" /></td>
                     <td class="disborder1 disborder2"></td>
                 </tr>
                 <tr class="date-block">
                     <td class="label disborder">Patient Name :</td>
-                    <td colspan="2" class="disborder1"><input type="text" id="patientName" name="patientName" placeholder="Patient Name"/></td>
+                    <td colspan="2" class="disborder1"><input type="text" id="patientName" name="patientName" placeholder="Enter patient name"/></td>
                 </tr>
                 <tr class="date-block date-block-bottom">
                     <td class="label disborder">IP. No :</td>
-                    <td><input type="text" id="ipNo" name="ipNo" maxlength="4" placeholder="1234" /></td>
+                    <td><input type="text" id="ipNo" name="ipNo" maxlength="4" placeholder="3121"/></td>
                     <td class="disborder1"></td>
                 </tr>
 
                 <tr class="date-block section-separator">
                     <td class="label disborder disborder2">Bill Amount :</td>
-                    <td class="disborder2"><input type="number" id="billAmount" name="billAmount" min="0" placeholder="0000"/>
+                    <td class="disborder2"><input type="number" id="billAmount" name="billAmount" min="0" placeholder="0,00,000"/>
                     </td>
                     <td class="disborder1 disborder2"></td>
                 </tr>
                 <tr class="date-block">
                     <td class="label disborder">Approved Amount :</td>
-                    <td><input type="number" id="approvedAmount" name="approvedAmount" min="0" placeholder="0000" /></td>
-                    <td class="disborder1"></td>
+                    <td>
+                        <div class="approved-amount-inline">
+                            <input type="number" id="approvedAmount" name="approvedAmount" min="0" class="approved-amount-main-input" placeholder="0,00,000"/>
+                            <div class="approved-topup-group">
+                                <label class="approved-use-toggle-label">
+                                    <input type="checkbox" id="useApprovedAmountExtra" name="useApprovedAmountExtra" class="approved-use-toggle" />
+                                    <span>Top-Up:</span>
+                                </label>
+                                <input type="number" id="approvedAmountExtra" name="approvedAmountExtra" min="0" class="approved-amount-extra-input" placeholder="0,00,000" />
+                            </div>
+                        </div>
+                    </td>
                 </tr>
                 <tr class="date-block">
                     <td class="label disborder">Insurance TPA Name :</td>
@@ -90,10 +96,10 @@
                             <option value="HealthIndia Insurance Services Pvt. Ltd."></option>
                             <option value="Good Health Insurance Ltd."></option>
                             <option value="Go Digit General Insurance Ltd."></option>
+                            <option value="Future Generali India Insurance Co. Ltd."></option>
                             <option value="Family Health Plan Insurance Ltd."></option>
                             <option value="Ericson Insurance Pvt. Ltd."></option>
                             <option value="Cholamandalam MS General Insurance Ltd."></option>
-                            <option value="ICICI Lombard General Insurance Company Ltd."></option>
                         </datalist>
                     </td>
                 </tr>
@@ -120,14 +126,14 @@
                     </td>
                 </tr>
                 <tr class="date-block">
-                    <td class="label disborder" >NME Amount :</td>
-                    <td><input type="number" id="nmeAmount" name="nmeAmount" min="0" placeholder="0.00" />
+                    <td class="label disborder">NME Amount :</td>
+                    <td><input type="number" id="nmeAmount" name="nmeAmount" min="0" placeholder="0.00" disabled />
                     </td>
                 </tr>
 
                 <tr class="date-block section-separator">
                     <td class="label disborder disborder2">Total Amount :</td>
-                    <td class="disborder2"><input type="number" id="totalAmount" name="totalAmount" /></td>
+                    <td class="disborder2"><input type="number" id="totalAmount" name="totalAmount" disabled /></td>
                     <td class="disborder1 disborder2"></td>
                 </tr>
                 <tr class="date-block">
@@ -138,14 +144,14 @@
                 <tr class="date-block">
                     <td class="label disborder">Amount to be Collect :</td>
                     <td><input type="number" id="amountToCollect" name="amountToCollect" min="0" placeholder="0.00"
-                         />
+                            disabled />
                     </td>
                     <td class="disborder1"></td>
                 </tr>
                 <tr class="date-block date-blocks">
                     <td class="label disborder disborder3">Amount to be Refund :</td>
                     <td class="disborder3"><input type="number" id="amountToRefund" name="amountToRefund" min="0"
-                            placeholder="0.00" /></td>
+                            placeholder="0.00" disabled /></td>
                     <td class="disborder1 disborder3"></td>
                 </tr>
             </table>
@@ -169,11 +175,11 @@
                 <input type="file" id="pdfFile" accept="application/pdf" />
                 <button type="button" id="mergeBtn">Merge</button>
                 <button type="reset">Clear</button>
+                <button type="button" id="printBtn">Print</button>
                 <button type="button" id="downloadFormBtn">Download Form</button>
             </div>
         </form>
     </div>
-
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -183,5 +189,3 @@
 
 
 </html>
-
-
